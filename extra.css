@@ -1,0 +1,951 @@
+/*============================================================================
+ * Blue Topaz for MkDocs Material
+ * Jaryn
+ *============================================================================*/
+
+/* ---------------------------------------------------------------------------
+ * 1. Typography
+ * ---------------------------------------------------------------------------*/
+
+:root {
+  --font-text-theme: Bookerly, 'Inter', "Segoe UI", "LXGW WenKai", "Microsoft YaHei", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+  --font-monospace-theme: 'JetBrains Mono', Consolas, Monaco, "Source Han Mono", "Microsoft YaHei", "Source Code Pro", monospace;
+  --font-family-tag: Bookerly, 'Inter', "Segoe UI", "Microsoft YaHei", STzhongsong, STSong, serif;
+  --font-family-strong: Bookerly, 'Inter', "Segoe UI", "LXGW WenKai Screen", "LXGW WenKai", ui-sans-serif, sans-serif;
+
+  /*
+   * 基础正文字号 — Blue Topaz 默认 ~16px
+   * Material MkDocs 的 html 基准是 125%（20px），所以 0.8rem ≈ 16px
+   * 中文阅读建议在 0.85rem~0.9rem（17~18px）之间
+   * 改这个值就好，标题/代码/表格的字号会自动按比例缩放
+   */
+  --font-text-size: 0.80rem;
+
+  /* Radius — Blue Topaz defaults */
+  --radius-xs: 3px;
+  --radius-s: 5px;
+  --radius-m: 7px;
+  --radius-l: 15px;
+
+  /* Layout */
+  --line-height-main: 1.5;
+  --file-line-width: 45rem;
+}
+
+/* ---------------------------------------------------------------------------
+ * 2. Light Mode (scheme: default)
+ * ---------------------------------------------------------------------------*/
+
+[data-md-color-scheme="default"] {
+  /* Backgrounds */
+  --md-default-bg-color: #ffffff;
+  --md-default-bg-color--light: #fcfcfc;
+  --md-default-bg-color--lighter: #f3f3f3;
+  --md-default-bg-color--lightest: #e9e9e9;
+
+  /* Text */
+  --md-default-fg-color: #0e0e0e;
+  --md-default-fg-color--light: #7f7f7f;
+  --md-default-fg-color--lighter: #7f7f7f;
+  --md-default-fg-color--lightest: #dddddd;
+
+  /* Accent (blue — matches Blue Topaz interactive-accent #2f92e4) */
+  --md-primary-fg-color: #2f92e4;
+  --md-primary-fg-color--light: #5aa8eb;
+  --md-primary-fg-color--dark: #1e78cc;
+  --md-accent-fg-color: #2f92e4;
+  --md-accent-fg-color--transparent: #1e78cc;
+
+  /* Header button / icon color */
+  --md-primary-bg-color: #0e0e0e;
+  --md-primary-bg-color--light: #0e0e0eb3;
+
+  /* Links */
+  --md-typeset-a-color: #007de4;
+
+  /* Code */
+  --md-code-bg-color: #e6e6e671;
+  --md-code-fg-color: #000000;
+
+  /* Admonition */
+  --md-admonition-bg-color: #ffffff00;
+  --md-admonition-fg-color: var(--md-default-fg-color);
+
+  /* Selection */
+  --text-selection: #a9d1c859;
+
+  /* Shadows & borders */
+  --md-shadow-z1: 0 1px 3px hsla(212, 17%, 80%, 0.2);
+  --md-shadow-z2: 0 0 9px hsla(217, 15%, 83%, 0.7);
+}
+
+/* ---------------------------------------------------------------------------
+ * 3. Dark Mode (scheme: slate)
+ * ---------------------------------------------------------------------------*/
+
+[data-md-color-scheme="slate"] {
+  /* Backgrounds */
+  --md-default-bg-color: #202020;
+  --md-default-bg-color--light: #151515;
+  --md-default-bg-color--lighter: #222222;
+  --md-default-bg-color--lightest: #444444;
+
+  /* Text */
+  --md-default-fg-color: #c6c6c6;
+  --md-default-fg-color--light: #8a8a8a;
+  --md-default-fg-color--lighter: #797979;
+  --md-default-fg-color--lightest: #343434;
+
+  /* Accent (blue — matches Blue Topaz interactive-accent #2d82cc) */
+  --md-primary-fg-color: #2d82cc;
+  --md-primary-fg-color--light: #4695da;
+  --md-primary-fg-color--dark: #1a62a0;
+  --md-accent-fg-color: #2d82cc;
+  --md-accent-fg-color--transparent: #4695da;
+
+  /* Header button / icon color */
+  --md-primary-bg-color: #c6c6c6;
+  --md-primary-bg-color--light: #c6c6c6b3;
+
+  /* Links */
+  --md-typeset-a-color: #4695da;
+
+  /* Code */
+  --md-code-bg-color: #1111118c;
+  --md-code-fg-color: #d0d0d0;
+
+  /* Admonition */
+  --md-admonition-bg-color: #11111100;
+  --md-admonition-fg-color: var(--md-default-fg-color);
+
+  /* Selection */
+  --text-selection: #3b767160;
+
+  /* Shadows & borders */
+  --md-shadow-z1: 0 1px 3px hsla(207, 10%, 10%, 0.1);
+  --md-shadow-z2: 0 0 9px hsla(212, 17%, 0%, 0.3);
+}
+
+/* ---------------------------------------------------------------------------
+ * 4. Base Typography Overrides
+ * ---------------------------------------------------------------------------*/
+
+body {
+  font-family: var(--font-text-theme);
+  line-height: var(--line-height-main);
+}
+
+.md-typeset {
+  font-size: var(--font-text-size);
+  line-height: var(--line-height-main);
+}
+
+/*
+ * 字号说明
+ * ─────────
+ * Material 默认 html{125%} → .md-typeset{0.68rem~0.7rem}，实际正文只有
+ * 13.6~14px，阅读偏小。`--font-text-size` 直接接管正文字号，标题/代码/表格
+ * 等所有相对尺寸（em）从它派生出来，改一个值就能整体缩放。
+ *
+ * 默认 0.85rem（html 20px × 0.85 = 17px），适合中文正文阅读。
+ * 想调大一点可以把 :root 里的 --font-text-size 改成 0.9rem 或 0.95rem。
+ */
+
+/* ---------------------------------------------------------------------------
+ * 5. Headings — identical to Blue Topaz
+ * ---------------------------------------------------------------------------*/
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+  font-family: var(--font-text-theme);
+  font-weight: bold;
+  line-height: 1.5;
+  letter-spacing: 0;
+  margin: 1em 0 0.5em 0;
+}
+
+/* Light mode headings — blue gradient (deep navy → light blue) */
+[data-md-color-scheme="default"] .md-typeset h1,
+[data-md-color-scheme="default"] h1 {
+  color: hsl(216, 88%, 26%);
+}
+
+[data-md-color-scheme="default"] .md-typeset h2,
+[data-md-color-scheme="default"] h2 {
+  color: hsl(212, 100%, 33%);
+}
+
+[data-md-color-scheme="default"] .md-typeset h3,
+[data-md-color-scheme="default"] h3 {
+  color: hsl(210, 86%, 39%);
+}
+
+[data-md-color-scheme="default"] .md-typeset h4,
+[data-md-color-scheme="default"] h4 {
+  color: hsl(208, 58%, 49%);
+}
+
+[data-md-color-scheme="default"] .md-typeset h5,
+[data-md-color-scheme="default"] h5 {
+  color: hsl(209, 70%, 62%);
+}
+
+[data-md-color-scheme="default"] .md-typeset h6,
+[data-md-color-scheme="default"] h6 {
+  color: hsl(209, 65%, 72%);
+}
+
+/* Dark mode headings — rainbow (green → cyan → blue → purple → pink) */
+[data-md-color-scheme="slate"] .md-typeset h1,
+[data-md-color-scheme="slate"] h1 {
+  color: hsl(78, 62%, 47%);
+}
+
+[data-md-color-scheme="slate"] .md-typeset h2,
+[data-md-color-scheme="slate"] h2 {
+  color: hsl(118, 42%, 49%);
+}
+
+[data-md-color-scheme="slate"] .md-typeset h3,
+[data-md-color-scheme="slate"] h3 {
+  color: hsl(180, 53%, 48%);
+}
+
+[data-md-color-scheme="slate"] .md-typeset h4,
+[data-md-color-scheme="slate"] h4 {
+  color: hsl(216, 69%, 68%);
+}
+
+[data-md-color-scheme="slate"] .md-typeset h5,
+[data-md-color-scheme="slate"] h5 {
+  color: hsl(258, 79%, 77%);
+}
+
+[data-md-color-scheme="slate"] .md-typeset h6,
+[data-md-color-scheme="slate"] h6 {
+  color: hsl(290, 85%, 81%);
+}
+
+/* Heading sizes — Blue Topaz exact */
+.md-typeset h1, h1 { font-size: 1.5625em; }
+.md-typeset h2, h2 { font-size: 1.4375em; }
+.md-typeset h3, h3 { font-size: 1.3125em; }
+.md-typeset h4, h4 { font-size: 1.1875em; }
+.md-typeset h5, h5 { font-size: 1.0625em; }
+.md-typeset h6, h6 { font-size: 0.9375em; }
+
+
+/* ---------------------------------------------------------------------------
+ * 6. Bold & Italic — identical to Blue Topaz
+ * ---------------------------------------------------------------------------*/
+
+/* Bold */
+[data-md-color-scheme="default"] strong {
+  color: #000000;
+  font-family: var(--font-family-strong);
+}
+
+[data-md-color-scheme="slate"] strong {
+  color: #e7e7e7;
+  font-family: var(--font-family-strong);
+}
+
+/* Italic */
+[data-md-color-scheme="default"] em {
+  color: #099d4e;
+  font-style: italic;
+}
+
+[data-md-color-scheme="slate"] em {
+  color: #a4ca8e;
+  font-style: italic;
+}
+
+/* Bold+Italic — simple combo, no rainbow gradient by default */
+strong em,
+em strong {
+  font-weight: bold;
+  font-style: italic;
+}
+
+/* ---------------------------------------------------------------------------
+ * 7. Inline Code — identical to Blue Topaz
+ * ---------------------------------------------------------------------------*/
+
+[data-md-color-scheme="default"] .md-typeset code:not(pre code),
+[data-md-color-scheme="default"] code:not(pre code) {
+  color: #e95d00;
+  background-color: #e6e6e671;
+  font-family: var(--font-monospace-theme);
+  font-weight: bold;
+  font-size: 0.825em;
+  border-radius: var(--radius-s);
+  padding: 0.15em 0.35em;
+  letter-spacing: 0;
+}
+
+[data-md-color-scheme="slate"] .md-typeset code:not(pre code),
+[data-md-color-scheme="slate"] code:not(pre code) {
+  color: #d58000;
+  background-color: #1111118c;
+  font-family: var(--font-monospace-theme);
+  font-weight: bold;
+  font-size: 0.825em;
+  border-radius: var(--radius-s);
+  padding: 0.15em 0.35em;
+  letter-spacing: 0;
+}
+
+/* Override Material's default border on inline code */
+.md-typeset code {
+  border-radius: var(--radius-s);
+}
+
+/* ---------------------------------------------------------------------------
+ * 8. Code Blocks — identical to Blue Topaz
+ * ---------------------------------------------------------------------------*/
+
+.md-typeset pre {
+  font-family: var(--font-monospace-theme);
+  font-size: 0.825em;
+  border-radius: var(--radius-s);
+  border: none;
+  line-height: 1.6;
+}
+
+[data-md-color-scheme="default"] .md-typeset pre {
+  background-color: #e6e6e671;
+  color: #000000;
+}
+
+[data-md-color-scheme="slate"] .md-typeset pre {
+  background-color: #1111118c;
+  color: #d0d0d0;
+}
+
+.md-typeset pre > code {
+  font-family: var(--font-monospace-theme);
+  font-size: 0.825em;
+}
+
+/* Code block header (Material's copy button area) */
+[data-md-color-scheme="default"] .md-clipboard {
+  color: #7f7f7f;
+}
+
+[data-md-color-scheme="slate"] .md-clipboard {
+  color: #8a8a8a;
+}
+
+/* ---------------------------------------------------------------------------
+ * 9. Blockquotes — identical to Blue Topaz
+ * ---------------------------------------------------------------------------*/
+
+.md-typeset blockquote {
+  border-left: 0.25em solid var(--md-accent-fg-color);
+  border-radius: 0;
+  margin: 1em 0;
+  padding: 0.5em 1em;
+}
+
+[data-md-color-scheme="default"] .md-typeset blockquote {
+  background-color: #d5d5d52c;
+  color: var(--md-default-fg-color);
+}
+
+[data-md-color-scheme="slate"] .md-typeset blockquote {
+  background-color: #9191911c;
+  color: var(--md-default-fg-color);
+}
+
+/* ---------------------------------------------------------------------------
+ * 10. Tables — Blue Topaz styling
+ * ---------------------------------------------------------------------------*/
+
+[data-md-color-scheme="default"] .md-typeset table {
+  background-color: #f1f1f176;
+  border-collapse: collapse;
+  border-radius: var(--radius-s);
+  overflow: hidden;
+  font-size: 0.9375em;
+}
+
+[data-md-color-scheme="default"] .md-typeset table th {
+  background-color: hsl(207 77% 54% / 0.1);
+  color: var(--md-default-fg-color);
+  font-weight: 600;
+  border-bottom: 1px solid #7d7d7d;
+}
+
+[data-md-color-scheme="default"] .md-typeset table td {
+  border-bottom: 1px solid #7d7d7d;
+}
+
+[data-md-color-scheme="default"] .md-typeset table tr:nth-child(even) {
+  background-color: #ffffff70;
+}
+
+[data-md-color-scheme="slate"] .md-typeset table {
+  background-color: #2f2f2f32;
+  border-collapse: collapse;
+  border-radius: var(--radius-s);
+  overflow: hidden;
+  font-size: 0.9375em;
+}
+
+[data-md-color-scheme="slate"] .md-typeset table th {
+  background-color: hsl(208 64% 49% / 0.1);
+  color: var(--md-default-fg-color);
+  font-weight: 600;
+  border-bottom: 1px solid #4a4a4a;
+}
+
+[data-md-color-scheme="slate"] .md-typeset table td {
+  border-bottom: 1px solid #4a4a4a;
+}
+
+[data-md-color-scheme="slate"] .md-typeset table tr:nth-child(even) {
+  background-color: #00000033;
+}
+
+/* ---------------------------------------------------------------------------
+ * 11. Links — Blue Topaz style (no underline, underline on hover)
+ * ---------------------------------------------------------------------------*/
+
+[data-md-color-scheme="default"] .md-typeset a,
+[data-md-color-scheme="default"] .md-content a {
+  color: #007de4;
+  text-decoration: none;
+}
+
+[data-md-color-scheme="default"] .md-typeset a:hover,
+[data-md-color-scheme="default"] .md-content a:hover {
+  text-decoration: underline;
+  color: #005bb0;
+}
+
+[data-md-color-scheme="slate"] .md-typeset a,
+[data-md-color-scheme="slate"] .md-content a {
+  color: #4695da;
+  text-decoration: none;
+}
+
+[data-md-color-scheme="slate"] .md-typeset a:hover,
+[data-md-color-scheme="slate"] .md-content a:hover {
+  text-decoration: underline;
+  color: #3e8de7;
+}
+
+/* ---------------------------------------------------------------------------
+ * 12. Horizontal Rules
+ * ---------------------------------------------------------------------------*/
+
+.md-typeset hr {
+  border: none;
+  height: 1px;
+  background-color: var(--md-default-fg-color--lightest);
+  margin: 2em 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * 13. Lists — Blue Topaz style
+ * ---------------------------------------------------------------------------*/
+
+.md-typeset ul {
+  list-style-type: disc;
+}
+
+.md-typeset ul ul {
+  list-style-type: circle;
+}
+
+.md-typeset ul ul ul {
+  list-style-type: square;
+}
+
+[data-md-color-scheme="default"] .md-typeset ul li::marker {
+  color: #b9751b;
+}
+
+[data-md-color-scheme="default"] .md-typeset ol li::marker {
+  color: #3573a5;
+}
+
+[data-md-color-scheme="slate"] .md-typeset ul li::marker {
+  color: #e19742a9;
+}
+
+[data-md-color-scheme="slate"] .md-typeset ol li::marker {
+  color: #2685bbb4;
+}
+
+/* List spacing */
+.md-typeset li + li {
+  margin-top: 0.25em;
+}
+
+/* Task lists / checklists */
+.md-typeset .task-list-indicator::before {
+  background-color: transparent;
+}
+
+[data-md-color-scheme="default"] .md-typeset .task-list-indicator {
+  border-color: #9c9c9c;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .task-list-indicator {
+  border-color: #7b7b7b;
+}
+
+/* ---------------------------------------------------------------------------
+ * 14. Text Selection — Blue Topaz highlight colors
+ * ---------------------------------------------------------------------------*/
+
+[data-md-color-scheme="default"] ::selection {
+  background-color: #a9d1c859;
+}
+
+[data-md-color-scheme="slate"] ::selection {
+  background-color: #3b767160;
+}
+
+/* Mark/highlight styling (==text== in Obsidian) */
+.md-typeset mark {
+  border-radius: 2px;
+  padding: 0.05em 0.2em;
+}
+
+[data-md-color-scheme="default"] .md-typeset mark {
+  background-color: hsl(34 100% 80% / 0.847);
+  color: inherit;
+}
+
+[data-md-color-scheme="slate"] .md-typeset mark {
+  background-color: hsl(57 40% 38% / 0.541);
+  color: inherit;
+}
+
+/* ---------------------------------------------------------------------------
+ * 15. Admonitions — Blue Topaz style
+ * ---------------------------------------------------------------------------*/
+
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: var(--radius-s);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  box-shadow: none;
+}
+
+[data-md-color-scheme="default"] .md-typeset .admonition,
+[data-md-color-scheme="default"] .md-typeset details {
+  background-color: #ffffff00;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .admonition,
+[data-md-color-scheme="slate"] .md-typeset details {
+  background-color: #11111100;
+}
+
+.md-typeset .admonition-title,
+.md-typeset summary {
+  font-weight: bold;
+  border-radius: var(--radius-s) var(--radius-s) 0 0;
+  background-color: transparent;
+}
+
+/* ---------------------------------------------------------------------------
+ * 16. Header / Navigation Bar
+ * ---------------------------------------------------------------------------*/
+
+/* Header background */
+[data-md-color-scheme="default"] .md-header {
+  background-color: #f3f3f3;
+  color: #0e0e0e;
+  border-bottom: 1px solid #dddddd;
+  box-shadow: none;
+}
+
+[data-md-color-scheme="slate"] .md-header {
+  background-color: #222222;
+  color: #c6c6c6;
+  border-bottom: 1px solid #343434;
+  box-shadow: none;
+}
+
+/* Header buttons */
+[data-md-color-scheme="default"] .md-header__button {
+  color: #0e0e0e;
+}
+
+[data-md-color-scheme="slate"] .md-header__button {
+  color: #c6c6c6;
+}
+
+/* Header title */
+[data-md-color-scheme="default"] .md-header__topic {
+  color: #0e0e0e;
+}
+
+[data-md-color-scheme="slate"] .md-header__topic {
+  color: #c6c6c6;
+}
+
+/* Tabs (navigation.tabs) */
+[data-md-color-scheme="default"] .md-tabs {
+  background-color: #f3f3f3;
+  border-bottom: 1px solid #dddddd;
+}
+
+[data-md-color-scheme="slate"] .md-tabs {
+  background-color: #222222;
+  border-bottom: 1px solid #343434;
+}
+
+[data-md-color-scheme="default"] .md-tabs__link {
+  color: #7f7f7f;
+}
+
+[data-md-color-scheme="slate"] .md-tabs__link {
+  color: #8a8a8a;
+}
+
+[data-md-color-scheme="default"] .md-tabs__link--active,
+[data-md-color-scheme="default"] .md-tabs__link:hover {
+  color: #2f92e4;
+}
+
+[data-md-color-scheme="slate"] .md-tabs__link--active,
+[data-md-color-scheme="slate"] .md-tabs__link:hover {
+  color: #2d82cc;
+}
+
+/* ---------------------------------------------------------------------------
+ * 17. Sidebar / Navigation
+ * ---------------------------------------------------------------------------*/
+
+/*
+ * Sidebar — Blue Topaz sidebar colors, no horizontal margin so the
+ * background fills the sidebar column edge-to-edge with no visible gap.
+ */
+[data-md-color-scheme="default"] .md-sidebar,
+[data-md-color-scheme="default"] .md-sidebar__scrollwrap {
+  background-color: #fcfcfc;
+}
+
+[data-md-color-scheme="slate"] .md-sidebar,
+[data-md-color-scheme="slate"] .md-sidebar__scrollwrap {
+  background-color: #151515;
+}
+
+/* Kill Material's 0.2rem horizontal margin that leaves a gap */
+.md-sidebar__scrollwrap {
+  margin: 0 0 !important;
+}
+
+/* Nav items */
+[data-md-color-scheme="default"] .md-nav__item {
+  color: #0e0e0e;
+}
+
+[data-md-color-scheme="slate"] .md-nav__item {
+  color: #c6c6c6;
+}
+
+/* Nav link */
+[data-md-color-scheme="default"] .md-nav__link {
+  color: #272727;
+}
+
+[data-md-color-scheme="slate"] .md-nav__link {
+  color: #b3b3b3;
+}
+
+/* Nav link hover */
+[data-md-color-scheme="default"] .md-nav__link:hover {
+  color: #2f92e4;
+}
+
+[data-md-color-scheme="slate"] .md-nav__link:hover {
+  color: #2d82cc;
+}
+
+/* Active nav link */
+[data-md-color-scheme="default"] .md-nav__link--active {
+  color: #2f92e4;
+  font-weight: bold;
+}
+
+[data-md-color-scheme="slate"] .md-nav__link--active {
+  color: #2d82cc;
+  font-weight: bold;
+}
+
+/* Nav title / section headers */
+[data-md-color-scheme="default"] .md-nav__title {
+  color: #0e0e0e;
+  font-weight: bold;
+}
+
+[data-md-color-scheme="slate"] .md-nav__title {
+  color: #c6c6c6;
+  font-weight: bold;
+}
+
+/* Nav icon color */
+[data-md-color-scheme="default"] .md-nav__icon {
+  color: #7f7f7f;
+}
+
+[data-md-color-scheme="slate"] .md-nav__icon {
+  color: #8a8a8a;
+}
+
+/* Sidebar font */
+.md-sidebar {
+  font-size: 0.875em;
+}
+
+/* ---------------------------------------------------------------------------
+ * 18. Search
+ * ---------------------------------------------------------------------------*/
+
+/* Search icon in header — relies on --md-primary-bg-color set per scheme */
+.md-search__icon {
+  color: var(--md-primary-bg-color);
+}
+
+/* Search form (collapsed state in header) */
+[data-md-color-scheme="default"] .md-search__form {
+  background-color: #e9e9e9;
+}
+
+[data-md-color-scheme="slate"] .md-search__form {
+  background-color: #2b2b2b;
+}
+
+/* Search form (expanded overlay) */
+[data-md-color-scheme="default"] .md-search__form:hover {
+  background-color: #e0e0e0;
+}
+
+[data-md-color-scheme="slate"] .md-search__form:hover {
+  background-color: #373737;
+}
+
+/* Search input */
+[data-md-color-scheme="default"] .md-search__input {
+  color: #0e0e0e;
+  border-radius: var(--radius-s);
+}
+
+[data-md-color-scheme="slate"] .md-search__input {
+  color: #c6c6c6;
+  border-radius: var(--radius-s);
+}
+
+/* Search input placeholder */
+[data-md-color-scheme="default"] .md-search__input::placeholder {
+  color: #7f7f7f;
+}
+
+[data-md-color-scheme="slate"] .md-search__input::placeholder {
+  color: #8a8a8a;
+}
+
+/* Search result scrim */
+.md-search__overlay {
+  background-color: #0000008a;
+}
+
+/* Search result panel */
+.md-search__output {
+  background-color: var(--md-default-bg-color);
+}
+
+/* Search result highlight */
+[data-md-color-scheme="default"] .md-search-result__meta {
+  background-color: transparent;
+}
+
+[data-md-color-scheme="slate"] .md-search-result__meta {
+  background-color: transparent;
+}
+
+/* Search match highlight */
+[data-md-color-scheme="default"] .md-search-result__article mark {
+  background-color: #ffd1dd;
+}
+
+[data-md-color-scheme="slate"] .md-search-result__article mark {
+  background-color: #bb4361;
+}
+
+/* ---------------------------------------------------------------------------
+ * 19. Main Content Area
+ * ---------------------------------------------------------------------------*/
+
+/* Content background */
+[data-md-color-scheme="default"] .md-main__inner {
+  background-color: #ffffff;
+}
+
+[data-md-color-scheme="slate"] .md-main__inner {
+  background-color: #202020;
+}
+
+/* Source file display */
+[data-md-color-scheme="default"] .md-source-file {
+  color: #7f7f7f;
+}
+
+[data-md-color-scheme="slate"] .md-source-file {
+  color: #8a8a8a;
+}
+
+/* ---------------------------------------------------------------------------
+ * 20. Footer
+ * ---------------------------------------------------------------------------*/
+
+[data-md-color-scheme="default"] .md-footer {
+  background-color: #f3f3f3;
+  color: #7f7f7f;
+}
+
+[data-md-color-scheme="slate"] .md-footer {
+  background-color: #222222;
+  color: #8a8a8a;
+}
+
+[data-md-color-scheme="default"] .md-footer-meta {
+  background-color: #e9e9e9;
+}
+
+[data-md-color-scheme="slate"] .md-footer-meta {
+  background-color: #151515;
+}
+
+/* ---------------------------------------------------------------------------
+ * 21. Scrollbar — Blue Topaz style
+ * ---------------------------------------------------------------------------*/
+
+[data-md-color-scheme="default"] ::-webkit-scrollbar-thumb {
+  background-color: #dcdcdcbe;
+  border-radius: 6px;
+}
+
+[data-md-color-scheme="default"] ::-webkit-scrollbar-thumb:hover {
+  background-color: #ddddddd9;
+}
+
+[data-md-color-scheme="slate"] ::-webkit-scrollbar-thumb {
+  background-color: #3f3f3f7e;
+  border-radius: 6px;
+}
+
+[data-md-color-scheme="slate"] ::-webkit-scrollbar-thumb:hover {
+  background-color: #4d4d4d88;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------------------------------------------------------------------------
+ * 22. Top "edit" / "source" button area
+ * ---------------------------------------------------------------------------*/
+
+[data-md-color-scheme="default"] .md-content__button {
+  color: #7f7f7f;
+}
+
+[data-md-color-scheme="slate"] .md-content__button {
+  color: #8a8a8a;
+}
+
+/* ---------------------------------------------------------------------------
+ * 23. Table of Contents (right sidebar)
+ * ---------------------------------------------------------------------------*/
+
+/* Right sidebar base — match left sidebar sizing */
+.md-sidebar--secondary {
+  font-size: 0.875em;
+}
+
+/* TOC links */
+.md-nav--secondary .md-nav__link {
+  font-size: 0.875em;
+}
+
+[data-md-color-scheme="default"] .md-nav--secondary .md-nav__link {
+  color: #7f7f7f;
+}
+
+[data-md-color-scheme="slate"] .md-nav--secondary .md-nav__link {
+  color: #8a8a8a;
+}
+
+/* TOC active link */
+[data-md-color-scheme="default"] .md-nav--secondary .md-nav__link--active {
+  color: #2f92e4;
+  border-left-color: #2f92e4;
+}
+
+[data-md-color-scheme="slate"] .md-nav--secondary .md-nav__link--active {
+  color: #2d82cc;
+  border-left-color: #2d82cc;
+}
+
+/* ---------------------------------------------------------------------------
+ * 24. Mermaid / Diagrams
+ * ---------------------------------------------------------------------------*/
+
+[data-md-color-scheme="default"] .mermaid {
+  font-family: var(--font-text-theme);
+}
+
+[data-md-color-scheme="slate"] .mermaid {
+  font-family: var(--font-text-theme);
+}
+
+/* ---------------------------------------------------------------------------
+ * 25. Feedback widget / Dialog
+ * ---------------------------------------------------------------------------*/
+
+.md-dialog {
+  border-radius: var(--radius-s);
+}
+
+[data-md-color-scheme="default"] .md-dialog {
+  background-color: #ffffff;
+  box-shadow: var(--md-shadow-z2);
+}
+
+[data-md-color-scheme="slate"] .md-dialog {
+  background-color: #222222;
+  box-shadow: var(--md-shadow-z2);
+}
+
+/* ---------------------------------------------------------------------------
+ * 26. Print styles
+ * ---------------------------------------------------------------------------*/
+
+@media print {
+  [data-md-color-scheme="default"],
+  [data-md-color-scheme="slate"] {
+    --md-default-bg-color: #ffffff;
+    --md-default-fg-color: #000000;
+  }
+
+  .md-typeset h1 { color: hsl(216, 88%, 26%); }
+  .md-typeset a { color: #007de4; }
+  code { color: #e95d00; }
+}
